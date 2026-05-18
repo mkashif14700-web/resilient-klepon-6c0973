@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Animation Store – Premium Gift Frames & Effects</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #FFD700;
+  --gold2: #FFA500;
+  --gold3: #FF8C00;
+  --gold-dim: rgba(255,215,0,0.15);
+  --dark: #05030a;
+  --dark2: #0d0a14;
+  --dark3: #130f1c;
+  --purple: #9400D3;
+  --pink: #FF1493;
+  --cyan: #00FFFF;
+  --white: #f0e8ff;
+  --glow-gold: 0 0 20px rgba(255,215,0,0.6), 0 0 40px rgba(255,140,0,0.3);
+  --glow-purple: 0 0 20px rgba(148,0,211,0.6);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── STARFIELD BG ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(148,0,211,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,140,0,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.03) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── PARTICLE CANVAS ── */
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:0.6;
+}
+
+/* ── HEADER ── */
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background: rgba(5,3,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,215,0,0.15);
+  padding: 0 20px;
+}
+
+.header-inner {
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:70px;
+}
+
+.logo {
+  font-family:'Cinzel Decorative', cursive;
+  font-size:clamp(0.9rem,2.5vw,1.3rem);
+  background: linear-gradient(135deg,#FFD700,#FF8C00,#FFD700);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:2px;
+  text-shadow:none;
+  animation: logoShimmer 3s ease-in-out infinite;
+}
+
+@keyframes logoShimmer {
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.3)}
+}
+
+.nav {
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+
+.nav a {
+  color:rgba(255,215,0,0.7);
+  text-decoration:none;
+  font-size:0.85rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:600;
+  transition:all 0.2s;
+  position:relative;
+}
+
+.nav a::after {
+  content:'';
+  position:absolute;
+  bottom:-4px;left:0;right:0;
+  height:1px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform 0.2s;
+}
+
+.nav a:hover { color:var(--gold); }
+.nav a:hover::after { transform:scaleX(1); }
+
+.cart-btn {
+  background: linear-gradient(135deg,#FFD700,#FF8C00);
+  border:none;
+  border-radius:8px;
+  color:#000;
+  padding:8px 18px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:2px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  transition:all 0.2s;
+}
+
+.cart-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:var(--glow-gold);
+}
+
+.cart-count {
+  background:#000;
+  color:var(--gold);
+  border-radius:50%;
+  width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;
+  font-weight:900;
+}
+
+/* ── HERO ── */
+.hero {
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding: 80px 20px 60px;
+  overflow:hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse,rgba(255,215,0,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.hero-badge {
+  display:inline-block;
+  background:rgba(255,215,0,0.1);
+  border:1px solid rgba(255,215,0,0.3);
+  border-radius:40px;
+  padding:6px 20px;
+  font-size:0.75rem;
+  letter-spacing:4px;
+  color:var(--gold2);
+  text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fadeInDown 0.8s ease;
+}
+
+.hero h1 {
+  font-family:'Cinzel Decorative',cursive;
+  font-size:clamp(1.8rem,5vw,3.5rem);
+  line-height:1.2;
+  margin-bottom:16px;
+  animation:fadeInUp 0.8s 0.1s both ease;
+}
+
+.hero h1 span {
+  background:linear-gradient(135deg,#FFD700,#FF8C00,#FF1493,#FFD700);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:gradShift 4s ease infinite;
+}
+
+@keyframes gradShift {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.hero p {
+  font-size:1rem;
+  color:rgba(240,232,255,0.6);
+  max-width:500px;
+  margin:0 auto 32px;
+  letter-spacing:1px;
+  line-height:1.6;
+  animation:fadeInUp 0.8s 0.2s both ease;
+}
+
+.hero-stats {
+  display:flex;
+  gap:40px;
+  justify-content:center;
+  flex-wrap:wrap;
+  animation:fadeInUp 0.8s 0.3s both ease;
+}
+
+.stat {
+  text-align:center;
+}
+
+.stat-num {
+  font-family:'Orbitron',monospace;
+  font-size:1.6rem;
+  font-weight:900;
+  color:var(--gold);
+  display:block;
+  text-shadow:var(--glow-gold);
+}
+
+.stat-label {
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:rgba(255,215,0,0.5);
+  text-transform:uppercase;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  position:relative;
+  z-index:2;
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 20px 30px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+}
+
+.filter-btn {
+  background:rgba(255,215,0,0.06);
+  border:1px solid rgba(255,215,0,0.2);
+  border-radius:30px;
+  color:rgba(255,215,0,0.7);
+  padding:8px 20px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(255,140,0,0.15));
+  border-color:var(--gold);
+  color:var(--gold);
+  box-shadow:0 0 15px rgba(255,215,0,0.2);
+}
+
+/* ── PRODUCTS GRID ── */
+.section {
+  position:relative;
+  z-index:2;
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 16px 60px;
+}
+
+.section-title {
+  font-family:'Cinzel Decorative',cursive;
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:rgba(255,215,0,0.5);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.section-title::before,
+.section-title::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,0.2),transparent);
+}
+
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* ── PRODUCT CARD ── */
+.card {
+  background:linear-gradient(145deg,rgba(255,215,0,0.04),rgba(148,0,211,0.03));
+  border:1px solid rgba(255,215,0,0.1);
+  border-radius:16px;
+  overflow:hidden;
+  transition:all 0.3s ease;
+  cursor:pointer;
+  position:relative;
+  animation:cardIn 0.6s ease both;
+}
+
+@keyframes cardIn {
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(255,215,0,0.35);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 30px rgba(255,215,0,0.1);
+}
+
+.card-badge {
+  position:absolute;
+  top:12px;left:12px;
+  z-index:3;
+  display:flex;
+  gap:6px;
+}
+
+.badge {
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.badge-new { background:#00c853; color:#000; }
+.badge-hot { background:#FF1744; color:#fff; }
+.badge-sale { background:var(--gold); color:#000; }
+.badge-off {
+  background:rgba(0,0,0,0.7);
+  color:var(--gold);
+  border:1px solid rgba(255,215,0,0.3);
+}
+
+.card-img {
+  width:100%;
+  aspect-ratio:1;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.card-img canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.card-img .preview-overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background 0.3s;
+  opacity:0;
+}
+
+.card:hover .preview-overlay {
+  background:rgba(0,0,0,0.4);
+  opacity:1;
+}
+
+.preview-btn {
+  background:rgba(255,215,0,0.9);
+  color:#000;
+  border:none;
+  border-radius:30px;
+  padding:10px 24px;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:0.8rem;
+  letter-spacing:2px;
+  cursor:pointer;
+  transform:translateY(10px);
+  transition:transform 0.2s;
+}
+
+.card:hover .preview-btn { transform:translateY(0); }
+
+.card-body {
+  padding:16px;
+}
+
+.card-name {
+  font-family:'Rajdhani',sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+.card-type {
+  font-size:0.72rem;
+  color:rgba(255,215,0,0.45);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.card-price-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.price-block { display:flex; flex-direction:column; }
+
+.price-current {
+  font-family:'Orbitron',monospace;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.price-old {
+  font-size:0.72rem;
+  color:rgba(255,255,255,0.3);
+  text-decoration:line-through;
+  letter-spacing:1px;
+}
+
+.buy-btn {
+  background:linear-gradient(135deg,#FFD700,#FF8C00);
+  border:none;
+  border-radius:10px;
+  color:#000;
+  width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  font-size:1.2rem;
+  transition:all 0.2s;
+  flex-shrink:0;
+}
+
+.buy-btn:hover {
+  transform:scale(1.1);
+  box-shadow:var(--glow-gold);
+}
+
+.card-stars {
+  display:flex;
+  gap:2px;
+  margin-bottom:8px;
+}
+
+.star { color:var(--gold); font-size:0.7rem; }
+.star.dim { color:rgba(255,215,0,0.2); }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  position:relative;
+  z-index:2;
+  border-top:1px solid rgba(255,215,0,0.1);
+  border-bottom:1px solid rgba(255,215,0,0.1);
+  background:rgba(255,215,0,0.03);
+  padding:14px 0;
+  overflow:hidden;
+  margin-bottom:50px;
+}
+
+.marquee-track {
+  display:flex;
+  gap:60px;
+  white-space:nowrap;
+  animation:marqueeScroll 20s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+.marquee-item {
+  color:rgba(255,215,0,0.5);
+  font-size:0.75rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.marquee-item::after {
+  content:'✦';
+  color:var(--gold);
+}
+
+/* ── FEATURES ── */
+.features {
+  position:relative;
+  z-index:2;
+  max-width:1400px;
+  margin:0 auto 60px;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.feature-card {
+  background:rgba(255,215,0,0.03);
+  border:1px solid rgba(255,215,0,0.1);
+  border-radius:12px;
+  padding:24px 20px;
+  text-align:center;
+  transition:all 0.2s;
+}
+
+.feature-card:hover {
+  border-color:rgba(255,215,0,0.25);
+  background:rgba(255,215,0,0.06);
+}
+
+.feature-icon {
+  font-size:2rem;
+  margin-bottom:12px;
+  display:block;
+}
+
+.feature-title {
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--gold);
+  margin-bottom:6px;
+  text-transform:uppercase;
+}
+
+.feature-desc {
+  font-size:0.8rem;
+  color:rgba(240,232,255,0.5);
+  line-height:1.5;
+}
+
+/* ── FOOTER ── */
+footer {
+  position:relative;
+  z-index:2;
+  border-top:1px solid rgba(255,215,0,0.1);
+  padding:40px 20px;
+  text-align:center;
+}
+
+.footer-logo {
+  font-family:'Cinzel Decorative',cursive;
+  font-size:1rem;
+  color:rgba(255,215,0,0.5);
+  margin-bottom:16px;
+  letter-spacing:3px;
+}
+
+.footer-links {
+  display:flex;
+  gap:24px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.footer-links a {
+  color:rgba(255,215,0,0.4);
+  text-decoration:none;
+  font-size:0.75rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+
+.footer-links a:hover { color:var(--gold); }
+
+.footer-copy {
+  font-size:0.72rem;
+  color:rgba(255,255,255,0.2);
+  letter-spacing:2px;
+}
+
+/* ── MODAL ── */
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.open { display:flex; }
+
+.modal-box {
+  background:var(--dark2);
+  border:1px solid rgba(255,215,0,0.25);
+  border-radius:20px;
+  width:100%;
+  max-width:500px;
+  overflow:hidden;
+  animation:modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 24px;
+  border-bottom:1px solid rgba(255,215,0,0.1);
+}
+
+.modal-title {
+  font-family:'Cinzel Decorative',cursive;
+  font-size:0.85rem;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.modal-close {
+  background:none;
+  border:none;
+  color:rgba(255,215,0,0.5);
+  font-size:1.5rem;
+  cursor:pointer;
+  line-height:1;
+  transition:color 0.2s;
+}
+
+.modal-close:hover { color:var(--gold); }
+
+.modal-preview {
+  background:#000;
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:4rem;
+}
+
+.modal-body {
+  padding:24px;
+}
+
+.modal-name {
+  font-family:'Rajdhani',sans-serif;
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--white);
+  margin-bottom:4px;
+}
+
+.modal-type {
+  font-size:0.72rem;
+  color:rgba(255,215,0,0.45);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.modal-price {
+  font-family:'Orbitron',monospace;
+  font-size:1.4rem;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.modal-btns {
+  display:flex;
+  gap:10px;
+}
+
+.btn-primary {
+  flex:1;
+  background:linear-gradient(135deg,#FFD700,#FF8C00);
+  border:none;
+  border-radius:10px;
+  color:#000;
+  padding:14px;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:0.85rem;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.btn-primary:hover {
+  box-shadow:var(--glow-gold);
+  transform:translateY(-2px);
+}
+
+.btn-secondary {
+  background:rgba(255,215,0,0.08);
+  border:1px solid rgba(255,215,0,0.25);
+  border-radius:10px;
+  color:var(--gold);
+  padding:14px 20px;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:0.85rem;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.btn-secondary:hover { background:rgba(255,215,0,0.15); }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed;
+  bottom:30px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg,#FFD700,#FF8C00);
+  color:#000;
+  padding:12px 28px;
+  border-radius:40px;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:0.85rem;
+  letter-spacing:2px;
+  z-index:999;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;
+}
+
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:4px;
+}
+
+.hamburger span {
+  width:24px;height:2px;
+  background:var(--gold);
+  border-radius:2px;
+  transition:all 0.3s;
+}
+
+/* ── ANIMS ── */
+@keyframes fadeInDown {
+  from{opacity:0;transform:translateY(-20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeInUp {
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav { display:none; }
+  .hamburger { display:flex; }
+  .products-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+  .hero { padding:50px 16px 40px; }
+  .hero-stats { gap:24px; }
+  .features { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:400px){
+  .products-grid { grid-template-columns:repeat(2,1fr); gap:8px; }
+}
+
+/* ── WHATSAPP BUTTON ── */
+.wa-btn {
+  position:fixed;
+  bottom:24px;right:24px;
+  z-index:200;
+  width:56px;height:56px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.5);
+  text-decoration:none;
+  font-size:1.6rem;
+  transition:all 0.2s;
+  animation:pulse 2s ease-in-out infinite;
+}
+
+.wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,0.7); }
+
+@keyframes pulse {
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5)}
+  50%{box-shadow:0 4px 30px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1)}
+}
+
+/* ── SEARCH ── */
+.search-wrap {
+  position:relative;
+  z-index:2;
+  max-width:500px;
+  margin:0 auto 40px;
+  padding:0 16px;
+}
+
+.search-input {
+  width:100%;
+  background:rgba(255,215,0,0.05);
+  border:1px solid rgba(255,215,0,0.2);
+  border-radius:40px;
+  padding:12px 24px 12px 48px;
+  color:var(--white);
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.9rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+
+.search-input:focus { border-color:rgba(255,215,0,0.5); }
+.search-input::placeholder { color:rgba(255,215,0,0.3); }
+
+.search-icon {
+  position:absolute;
+  left:30px;top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,215,0,0.4);
+  font-size:1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- Particle Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- WhatsApp Button -->
+<a class="wa-btn" href="https://wa.me/923001234567" target="_blank" title="Contact on WhatsApp">💬</a>
+
+<!-- Toast -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">✦ MK Animation Store</div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#frames">Frames</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#effects">Effects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button class="cart-btn" onclick="showToast('🛒 Cart opened!')">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div class="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">✦ Premium Digital Animations ✦</div>
+  <h1>Welcome to<br><span>MK Animation Store</span></h1>
+  <p>Premium avatar frames, gift effects & live animations for TikTok, Bigo Live & all streaming platforms</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="countFrames">0</span><span class="stat-label">Frames</span></div>
+    <div class="stat"><span class="stat-num" id="countGifts">0</span><span class="stat-label">Gift Effects</span></div>
+    <div class="stat"><span class="stat-num" id="countSold">0</span><span class="stat-label">Sold</span></div>
+    <div class="stat"><span class="stat-num" id="countUsers">0</span><span class="stat-label">Happy Users</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" type="text" placeholder="Search animations, frames, effects..." oninput="filterSearch(this.value)">
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCat('all',this)">All</button>
+  <button class="filter-btn" onclick="filterCat('frame',this)">Avatar Frames</button>
+  <button class="filter-btn" onclick="filterCat('gift',this)">Gift Effects</button>
+  <button class="filter-btn" onclick="filterCat('fire',this)">Fire Effects</button>
+  <button class="filter-btn" onclick="filterCat('flower',this)">Floral</button>
+  <button class="filter-btn" onclick="filterCat('special',this)">Special</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="frames">
+  <div class="section-title">Featured Animations</div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- FEATURES -->
+<div class="section-title" style="max-width:1400px;margin:0 auto 24px;padding:0 16px;position:relative;z-index:2;">Why Choose Us</div>
+<div class="features">
+  <div class="feature-card">
+    <span class="feature-icon">⚡</span>
+    <div class="feature-title">Instant Download</div>
+    <div class="feature-desc">Get your animation file immediately after purchase. No waiting.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">📱</span>
+    <div class="feature-title">Mobile Ready</div>
+    <div class="feature-desc">Works perfectly on TikTok, Bigo Live, Instagram and all apps.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🎨</span>
+    <div class="feature-title">Custom Orders</div>
+    <div class="feature-desc">Want a custom frame with your name? Contact us on WhatsApp.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">💰</span>
+    <div class="feature-title">Best Prices</div>
+    <div class="feature-desc">Premium quality animations at affordable prices. JazzCash accepted.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🔄</span>
+    <div class="feature-title">Lifetime License</div>
+    <div class="feature-desc">Buy once, use forever. No subscription, no hidden fees.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🌟</span>
+    <div class="feature-title">HD Quality</div>
+    <div class="feature-desc">All animations are high resolution and smooth 60FPS quality.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-logo">✦ MK Animation Store ✦</div>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Custom Order</a>
+    <a href="https://wa.me/923001234567">WhatsApp</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 MK Animation Store · Muhammad Kashif · All Rights Reserved</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Animation Preview</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-preview" id="modalPreview">🎭</div>
+    <div class="modal-body">
+      <div class="modal-name" id="modalName">—</div>
+      <div class="modal-type" id="modalType">—</div>
+      <div class="modal-price" id="modalPrice">—</div>
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="addToCart()">🛒 Add to Cart</button>
+        <button class="btn-secondary" onclick="buyNow()">💬 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PRODUCT DATA ──────────────────────────────
+const PRODUCTS = [
+  { id:1, name:'Gold Eagle Frame',   type:'frame',   cat:'frame',   price:'$8.00',  old:'$15.00', badge:'hot',  stars:5, emoji:'🦅', disc:'-47%',
+    desc:'Premium gold eagle avatar frame with fire effects and wings' },
+  { id:2, name:'Rose Flower Wreath', type:'frame',   cat:'flower',  price:'$6.00',  old:'$10.00', badge:'new',  stars:5, emoji:'🌹', disc:'-40%',
+    desc:'Beautiful rose flower wreath frame with floating petals' },
+  { id:3, name:'Dark Gothic Frame',  type:'frame',   cat:'frame',   price:'$7.00',  old:'$12.00', badge:'',     stars:4, emoji:'💀', disc:'-42%',
+    desc:'Dark skull gothic frame with purple fire and bat wings' },
+  { id:4, name:'Purple Galaxy Crown',type:'frame',   cat:'special', price:'$9.00',  old:'$14.00', badge:'new',  stars:5, emoji:'🌌', disc:'-36%',
+    desc:'Purple galaxy crown with unicorn horn and sparkling gems' },
+  { id:5, name:'Blue Dragon Frame',  type:'frame',   cat:'frame',   price:'$10.00', old:'$18.00', badge:'hot',  stars:5, emoji:'🐉', disc:'-44%',
+    desc:'Ice blue dragon frame with sapphire gems and crown' },
+  { id:6, name:'Emerald Phoenix',    type:'frame',   cat:'special', price:'$10.00', old:'$16.00', badge:'new',  stars:5, emoji:'🦅', disc:'-38%',
+    desc:'Emerald green phoenix frame with green fire ring' },
+  { id:7, name:'Tropical Flowers',   type:'frame',   cat:'flower',  price:'$5.00',  old:'$8.00',  badge:'sale', stars:4, emoji:'🌺', disc:'-38%',
+    desc:'Colorful tropical flower frame with butterflies' },
+  { id:8, name:'Neon Cyberpunk',     type:'frame',   cat:'special', price:'$8.00',  old:'$13.00', badge:'new',  stars:4, emoji:'⚡', disc:'-38%',
+    desc:'Futuristic neon cyan/pink cyberpunk avatar frame' },
+  { id:9, name:'Fire Ring Gift',     type:'gift',    cat:'gift',    price:'$4.00',  old:'$7.00',  badge:'sale', stars:4, emoji:'🔥', disc:'-43%',
+    desc:'Animated fire ring gift effect for live streaming' },
+  { id:10,name:'Gold Star Gift',     type:'gift',    cat:'gift',    price:'$4.00',  old:'$6.00',  badge:'',     stars:4, emoji:'⭐', disc:'-33%',
+    desc:'Gold sparkling star gift animation' },
+  { id:11,name:'Purple Fire Frame',  type:'frame',   cat:'fire',    price:'$7.00',  old:'$11.00', badge:'hot',  stars:5, emoji:'🔮', disc:'-36%',
+    desc:'Purple fire avatar frame with dark energy effects' },
+  { id:12,name:'Gold Gift Box',      type:'gift',    cat:'gift',    price:'$5.00',  old:'$8.00',  badge:'new',  stars:5, emoji:'🎁', disc:'-38%',
+    desc:'Premium animated gold gift box with ribbons and sparkles' },
+];
+
+let cartCount = 0;
+let currentProduct = null;
+let currentFilter = 'all';
+
+// ── RENDER PRODUCTS ────────────────────────────
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  list.forEach((p, i) => {
+    const stars = Array(5).fill(0).map((_,j)=>`<span class="star${j>=p.stars?' dim':''}">★</span>`).join('');
+    const badge = p.badge ? `<span class="badge badge-${p.badge}">${p.badge.toUpperCase()}</span>` : '';
+    const discBadge = p.disc ? `<span class="badge badge-off">${p.disc}</span>` : '';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = p.cat;
+    card.dataset.name = p.name.toLowerCase();
+    card.style.animationDelay = (i*0.05)+'s';
+    card.innerHTML = `
+      <div class="card-badge">${badge}${discBadge}</div>
+      <div class="card-img">
+        <canvas id="miniCanvas${p.id}" width="260" height="260"></canvas>
+        <div class="preview-overlay">
+          <button class="preview-btn" onclick="openModal(${p.id});event.stopPropagation()">👁 Preview</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-stars">${stars}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-type">${p.type}</div>
+        <div class="card-price-row">
+          <div class="price-block">
+            <span class="price-current">${p.price}</span>
+            <span class="price-old">${p.old}</span>
+          </div>
+          <button class="buy-btn" onclick="addToCartDirect(${p.id});event.stopPropagation()" title="Add to cart">🛒</button>
+        </div>
+      </div>`;
+    card.onclick = () => openModal(p.id);
+    grid.appendChild(card);
+    setTimeout(() => animateMiniCard(p.id, p.emoji, p.cat), 100);
+  });
+}
+
+// ── MINI CARD ANIMATIONS ──────────────────────
+function animateMiniCard(id, emoji, cat) {
+  const canvas = document.getElementById('miniCanvas'+id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const CX = W/2, CY = H/2;
+  let tick = 0;
+
+  const colors = {
+    frame:   ['#FFD700','#FF8C00','#FF4400'],
+    flower:  ['#FF2255','#FF80AA','#00CC44'],
+    gift:    ['#FFD700','#FF0055','#FFFFFF'],
+    fire:    ['#FF6600','#FF2200','#FFCC00'],
+    special: ['#AA00FF','#00FFCC','#FF00AA'],
+  };
+  const cols = colors[cat] || colors.frame;
+
+  function hex2rgb(h) {
+    const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
+    return [r,g,b];
+  }
+
+  function frame() {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0,0,W,H);
+    tick++;
+    const t = tick * 0.03;
+
+    // BG glow
+    const [r0,g0,b0]=hex2rgb(cols[0]);
+    const bg=ctx.createRadialGradient(CX,CY,0,CX,CY,100);
+    bg.addColorStop(0,`rgba(${r0},${g0},${b0},0.08)`);
+    bg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+    // Outer ring
+    for(let ri=6;ri>0;ri--){
+      ctx.strokeStyle=`rgba(${r0},${g0},${b0},${0.08+ri*0.04})`;
+      ctx.lineWidth=ri*0.8;
+      ctx.shadowBlur=ri*4; ctx.shadowColor=cols[0];
+      ctx.beginPath(); ctx.arc(CX,CY,105+ri,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+
+    // Rotating particles
+    for(let i=0;i<24;i++){
+      const a=t+i*(Math.PI*2/24);
+      const r=100+8*Math.sin(t*3+i*0.5);
+      const x=CX+Math.cos(a)*r, y=CY+Math.sin(a)*r;
+      const pulse=0.4+0.6*Math.abs(Math.sin(t*4+i*0.8));
+      const s=1.5+3*pulse;
+      const [rr,gg,bb]=hex2rgb(cols[i%cols.length]);
+      ctx.fillStyle=`rgba(${rr},${gg},${bb},${0.7*pulse})`;
+      ctx.beginPath(); ctx.arc(x,y,s,0,Math.PI*2); ctx.fill();
+    }
+
+    // Floating stars
+    for(let i=0;i<8;i++){
+      const phase=(tick/100+i/8)%1;
+      const fy=-phase*180;
+      const fx=40*Math.sin(phase*Math.PI*2+i*0.8);
+      const fx2=CX-60+i*20+fx;
+      const fy2=CY+70+fy;
+      const fa=Math.sin(phase*Math.PI)*200;
+      if(fa>10){
+        ctx.fillStyle=`rgba(255,220,80,${fa/255})`;
+        ctx.beginPath();
+        for(let j=0;j<8;j++){
+          const sr=j%2===0?4:1.5, sa=j*Math.PI/4;
+          const method=j===0?'moveTo':'lineTo';
+          ctx[method](fx2+Math.cos(sa)*sr,fy2+Math.sin(sa)*sr);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // Emoji center
+    ctx.font=`${55+3*Math.sin(t*2)}px serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.globalAlpha=0.85;
+    ctx.fillText(emoji,CX,CY+5);
+    ctx.globalAlpha=1;
+
+    // Inner ring
+    ctx.strokeStyle=`rgba(${r0},${g0},${b0},0.25)`;
+    ctx.lineWidth=1; ctx.shadowBlur=0;
+    ctx.beginPath(); ctx.arc(CX,CY,72,0,Math.PI*2); ctx.stroke();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ── FILTER ────────────────────────────────────
+function filterCat(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function filterSearch(q) {
+  applyFilters(q);
+}
+
+function applyFilters(q='') {
+  const query = q.toLowerCase();
+  const filtered = PRODUCTS.filter(p => {
+    const matchCat = currentFilter==='all' || p.cat===currentFilter;
+    const matchQ = !query || p.name.toLowerCase().includes(query) || p.type.toLowerCase().includes(query);
+    return matchCat && matchQ;
+  });
+  renderProducts(filtered);
+}
+
+// ── CART ──────────────────────────────────────
+function addToCartDirect(id) {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast('✓ Added to cart!');
+}
+
+function addToCart() {
+  if(currentProduct) addToCartDirect(currentProduct.id);
+  closeModal();
+}
+
+function buyNow() {
+  if(currentProduct) {
+    const msg = `Hi! I want to buy: *${currentProduct.name}* for ${currentProduct.price}`;
+    window.open(`https://wa.me/923001234567?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+  closeModal();
+}
+
+// ── MODAL ─────────────────────────────────────
+function openModal(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  currentProduct = p;
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalType').textContent = p.type.toUpperCase() + ' · ' + p.desc;
+  document.getElementById('modalPrice').textContent = p.price;
+  document.getElementById('modalPreview').textContent = p.emoji;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  currentProduct = null;
+}
+
+document.getElementById('modal').onclick = function(e) {
+  if(e.target===this) closeModal();
+};
+
+// ── TOAST ─────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ── NAV TOGGLE (mobile) ───────────────────────
+function toggleNav() {
+  const nav = document.querySelector('.nav');
+  nav.style.display = nav.style.display==='flex' ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+  nav.style.position = 'absolute';
+  nav.style.top = '70px'; nav.style.right = '20px';
+  nav.style.background = '#0d0a14';
+  nav.style.border = '1px solid rgba(255,215,0,0.15)';
+  nav.style.borderRadius = '12px';
+  nav.style.padding = '16px';
+  nav.style.gap = '16px';
+}
+
+// ── COUNTER ANIMATION ─────────────────────────
+function animateCounter(id, target, suffix='') {
+  const el = document.getElementById(id);
+  let val = 0;
+  const step = Math.ceil(target/60);
+  const timer = setInterval(()=>{
+    val = Math.min(val+step, target);
+    el.textContent = val + suffix;
+    if(val>=target) clearInterval(timer);
+  }, 25);
+}
+
+// ── MARQUEE ───────────────────────────────────
+function buildMarquee() {
+  const items = ['Premium Avatar Frames','Gift Effects','Fire Animations',
+    'Flower Wreaths','Dragon Frames','Phoenix Effects','Neon Cyberpunk',
+    'Gold Eagle Frames','Instant Download','Custom Orders Available'];
+  const track = document.getElementById('marqueeTrack');
+  const html = [...items,...items].map(i=>`<span class="marquee-item">${i}</span>`).join('');
+  track.innerHTML = html;
+}
+
+// ── PARTICLES ─────────────────────────────────
+function initParticles() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = Array.from({length:50},()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vx: (Math.random()-0.5)*0.3,
+    vy: -Math.random()*0.5-0.2,
+    life: Math.random(),
+    decay: 0.002+Math.random()*0.003,
+    size: 1+Math.random()*2,
+    hue: Math.random()*40+20
+  }));
+
+  function tick() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.life-=p.decay;
+      if(p.life<=0){
+        p.x=Math.random()*canvas.width;
+        p.y=canvas.height+10;
+        p.life=0.5+Math.random()*0.5;
+      }
+      ctx.fillStyle=`hsla(${p.hue},100%,60%,${p.life*0.6})`;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  window.addEventListener('resize',()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+  });
+}
+
+// ── INIT ──────────────────────────────────────
+window.addEventListener('load',()=>{
+  renderProducts(PRODUCTS);
+  buildMarquee();
+  initParticles();
+  setTimeout(()=>{
+    animateCounter('countFrames', 50, '+');
+    animateCounter('countGifts', 30, '+');
+    animateCounter('countSold', 1200, '+');
+    animateCounter('countUsers', 850, '+');
+  }, 500);
+});
+</script>
+</body>
+</html>
